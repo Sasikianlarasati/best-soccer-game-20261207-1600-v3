@@ -1,0 +1,1 @@
+{"description":"Stadium Strikers — a 5-a-side soccer game: Ember Foxes vs Azure Sharks, two minutes under the lights.","license":"MIT","name":"stadium-strikers","scripts":{"sim":"node main.ts","start":"node serve.ts"},"type":"module","version":"1.0.0"}

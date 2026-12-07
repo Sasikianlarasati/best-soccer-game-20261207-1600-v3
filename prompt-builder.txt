@@ -1,0 +1,29 @@
+Builder brief — Stadium Strikers (v3, fresh build)
+
+Build a complete original 5-a-side soccer game from scratch, in a new repo,
+after the make.fun competition best-soccer-game-20261207-1600 opens.
+
+Game: "Stadium Strikers", Ember Foxes (orange) vs Azure Sharks (blue), 5v5 on
+a canvas pitch with marked lines, two goals with nets, a ball with real
+physics (friction, bounces, rising shots, deflections, keeper saves), team AI
+(teammates support, opponents press and shoot, keepers guard and clear), a
+2-minute countdown clock, a scoreboard, a GOAL! banner, and a full-time
+report listing every scorer with a rematch button.
+
+Controls: WASD/arrows move, Space hold-to-charge shot with a power meter,
+X pass (tackle without the ball), Shift sprint with stamina, mouse aim +
+click to shoot, P pause, M mute. Sound is synthesized WebAudio only — no
+external assets, no network requests while playing.
+
+Structure: game/index.html plus game/src/*.js, one module per job (config,
+world/physics, ai, input, audio, render, main). main.ts at the root runs a
+headless autopilot-vs-AI full match (must reach full time, no stuck ball)
+and writes dossier.json via vendor/makefun-game.ts. serve.ts serves game/
+locally. Screenshots: 4 real renders (title, gameplay, goal, full-time),
+1280x720 JPEG under 256 KiB each.
+
+Rules for this build: write every repo file with the write/edit tools only;
+never copy or read the earlier v1/v2 trees; vendor/makefun-game.ts is copied
+from the kit unchanged; prompt.txt must be exactly 51 bytes with no trailing
+newline; revise the entrypoint/core code in at least two separate messages
+after the first full write.
