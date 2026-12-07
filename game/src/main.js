@@ -84,6 +84,8 @@ function buildShotScene(kind) {
   if (kind === 'play') {
     // Ten seconds of autopilot first, so the shot shows a real attack.
     for (let i = 0; i < 600; i++) stepMatch(match, planBoth(match), 1 / 60);
+    // If the pre-roll ended mid-celebration, play on until the ball is live.
+    for (let i = 0; i < 400 && match.phase !== 'play'; i++) stepMatch(match, planBoth(match), 1 / 60);
     match.timeLeft = 72;
     match.score = [1, 0];
     match.scorers = [{ team: 0, name: 'Blaze', number: 2, minute: 1 }];

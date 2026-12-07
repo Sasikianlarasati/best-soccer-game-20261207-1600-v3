@@ -104,9 +104,11 @@ function orderFor(match, p) {
   if (p.hasBall) {
     const dGoal = dist(p.x, p.y, gx, PITCH.centerY);
     const press = nearestOpponent(match, team, p.x, p.y);
-    if (dGoal < 310) {
+    // Shoot only inside 280 px now: long-range efforts flew in too often
+    // (18 goals a match), so the AI works the ball closer before shooting.
+    if (dGoal < 280) {
       const aim = aimAtGoal(match, p);
-      return { ...order, shoot: true, power: clamp(0.55 + (310 - dGoal) / 500, 0.55, 1), aimX: aim.aimX, aimY: aim.aimY };
+      return { ...order, shoot: true, power: clamp(0.6 + (280 - dGoal) / 450, 0.6, 1), aimX: aim.aimX, aimY: aim.aimY };
     }
     if (press.d < 24) {
       const target = bestPassTarget(match, p);
